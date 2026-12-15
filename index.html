@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catat Skor Catur</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f0f2f5;
+            padding: 16px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            color: #1e293b;
+        }
+        .sub {
+            text-align: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .input-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .input-area input {
+            padding: 8px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            width: 100px;
+        }
+        .input-area input:focus {
+            border-color: #3b82f6;
+            outline: none;
+        }
+        .input-area select {
+            padding: 8px 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 15px;
+            background: white;
+            width: 180px;
+        }
+        .input-area button {
+            padding: 8px 18px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .input-area button:hover {
+            background: #2563eb;
+        }
+
+        .nama-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-bottom: 16px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 12px;
+        }
+        .nama-area label {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .nama-area input {
+            padding: 4px 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            width: 100px;
+        }
+        .nama-area input:focus {
+            border-color: #3b82f6;
+            outline: none;
+        }
+
+        .info-turnamen {
+            background: #e0f2fe;
+            padding: 8px 14px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #0369a1;
+            text-align: center;
+        }
+
+        .match {
+            background: #f8fafc;
+            padding: 10px 14px;
+            border-radius: 10px;
+            margin-bottom: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px 10px;
+            border-left: 4px solid #3b82f6;
+        }
+        .match.selesai {
+            border-left-color: #22c55e;
+            background: #f0fdf4;
+        }
+        .match .nama {
+            font-weight: 600;
+            min-width: 80px;
+        }
+        .match .vs {
+            color: #94a3b8;
+            font-weight: bold;
+        }
+        .match .babak {
+            font-size: 12px;
+            color: #64748b;
+            background: #e2e8f0;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+        .match button {
+            padding: 4px 14px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .match .btn-p1 {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+        .match .btn-p1:hover {
+            background: #bfdbfe;
+        }
+        .match .btn-p2 {
+            background: #fce4ec;
+            color: #b91c1c;
+        }
+        .match .btn-p2:hover {
+            background: #fecdd3;
+        }
+        .match .btn-seri {
+            background: #e2e8f0;
+            color: #475569;
+        }
+        .match .btn-seri:hover {
+            background: #cbd5e1;
+        }
+        .match .btn-undo {
+            background: #f1f5f9;
+            color: #64748b;
+            font-size: 12px;
+        }
+        .match .btn-undo:hover {
+            background: #e2e8f0;
+        }
+        .match .status {
+            margin-left: auto;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .ranking {
+            margin-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            padding-top: 16px;
+        }
+        .ranking h2 {
+            font-size: 18px;
+            color: #1e293b;
+        }
+        .ranking table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+        .ranking th {
+            background: #1e293b;
+            color: white;
+            padding: 8px 10px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .ranking td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+        .ranking .juara {
+            background: #fef9c3;
+            font-weight: 700;
+        }
+        .ranking .juara td:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+        .ranking .juara td:last-child {
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tombol-bawah {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+        .tombol-bawah button {
+            padding: 6px 18px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-reset {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-reset:hover {
+            background: #dc2626;
+        }
+        .btn-hapus {
+            background: #94a3b8;
+            color: white;
+        }
+        .btn-hapus:hover {
+            background: #64748b;
+        }
+
+        @media (max-width: 500px) {
+            .match {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .match .status {
+                margin-left: 0;
+                text-align: center;
+            }
+            .match .nama {
+                min-width: unset;
+                text-align: center;
+            }
+            .input-area input, .input-area select {
+                width: 100%;
+            }
+            .nama-area input {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <h1>♟️ Catat Skor Catur</h1>
+    <div class="sub">Pilih sistem turnamen</div>
+
+    <!-- Input -->
+    <div class="input-area">
+        <input type="number" id="inputJumlah" placeholder="Jumlah (3-12)" min="3" max="12" value="4" />
+        <select id="inputSistem">
+            <option value="kompetisi">Setengah Kompetisi</option>
+            <option value="gugur">Sistem Gugur</option>
+            <option value="swiss">Sistem Swiss</option>
+        </select>
+        <button id="btnGenerate">Buat Turnamen</button>
+    </div>
+
+    <!-- Edit nama pemain -->
+    <div id="namaArea" class="nama-area"></div>
+
+    <!-- Info -->
+    <div id="infoArea" class="info-turnamen"></div>
+
+    <!-- Daftar pertandingan -->
+    <div id="matchArea"></div>
+
+    <!-- Klasemen -->
+    <div id="rankingArea" class="ranking"></div>
+
+    <!-- Tombol bawah -->
+    <div class="tombol-bawah">
+        <button class="btn-reset" id="btnReset">Reset Semua Skor</button>
+        <button class="btn-hapus" id="btnHapus">Hapus Semua Data</button>
+    </div>
+</div>
+
+<script>
+    // ===== DATA =====
+    let matches = [];
+    let players = [];
+    let sistem = 'kompetisi';
+    let swissRonde = 0; // untuk tracking ronde swiss
+
+    // ===== ELEMEN =====
+    const elJumlah = document.getElementById('inputJumlah');
+    const elSistem = document.getElementById('inputSistem');
+    const btnGen = document.getElementById('btnGenerate');
+    const namaArea = document.getElementById('namaArea');
+    const matchArea = document.getElementById('matchArea');
+    const rankArea = document.getElementById('rankingArea');
+    const infoArea = document.getElementById('infoArea');
+    const btnReset = document.getElementById('btnReset');
+    const btnHapus = document.getElementById('btnHapus');
+
+    // ===== FUNGSI =====
+    function generateMatchesKompetisi(n) {
+        const list = [];
+        for (let i = 0; i < n; i++) {
+            for (let j = i + 1; j < n; j++) {
+                list.push({ p1: i, p2: j, winner: 0, finished: false, babak: '' });
+            }
+        }
+        return list;
+    }
+
+    function generateMatchesGugur(n) {
+        const list = [];
+        if (n < 2 || n % 2 !== 0) return list;
+
+        for (let i = 0; i < n; i += 2) {
+            list.push({ p1: i, p2: i + 1, winner: 0, finished: false, babak: 'Semifinal' });
+        }
+
+        list.push({ p1: -1, p2: -1, winner: 0, finished: false, babak: 'Final' });
+        list.push({ p1: -1, p2: -1, winner: 0, finished: false, babak: 'Perebutan Juara 3' });
+
+        return list;
+    }
+
+    function generateMatchesSwiss(n) {
+        // Swiss: pairing berdasarkan skor setelah setiap ronde
+        // Untuk 4 pemain: 2 ronde (4 pertandingan)
+        // Untuk 6 pemain: 3 ronde (9 pertandingan)
+        // Untuk 8 pemain: 3 ronde (12 pertandingan)
+        const list = [];
+        const totalRonde = n <= 4 ? 2 : (n <= 6 ? 3 : 3);
+        swissRonde = totalRonde;
+
+        // Ronde 1: acak pairing
+        const shuffled = [...Array(n).keys()];
+        // Pairing berurutan: (0,1), (2,3), ...
+        for (let i = 0; i < n - 1; i += 2) {
+            list.push({
+                p1: shuffled[i],
+                p2: shuffled[i + 1],
+                winner: 0,
+                finished: false,
+                babak: `Ronde 1`
+            });
+        }
+
+        // Ronde 2,3 dst akan di-update setelah hasil ronde sebelumnya
+        // Untuk saat ini kita buat placeholder, nanti di-update
+        for (let r = 2; r <= totalRonde; r++) {
+            const count = Math.floor(n / 2);
+            for (let i = 0; i < count; i++) {
+                list.push({
+                    p1: -1,
+                    p2: -1,
+                    winner: 0,
+                    finished: false,
+                    babak: `Ronde ${r}`
+                });
+            }
+        }
+
+        return list;
+    }
+
+    // Update pairing Swiss berdasarkan hasil sebelumnya
+    function updateSwissMatches() {
+        const n = players.length;
+        const totalRonde = swissRonde;
+
+        // Kumpulkan hasil per pemain
+        const poin = new Array(n).fill(0);
+        const main = new Array(n).fill(0);
+
+        // Hitung poin dari semua pertandingan yang sudah selesai
+        matches.forEach(m => {
+            if (!m.finished || m.p1 < 0 || m.p2 < 0) return;
+            main[m.p1]++;
+            main[m.p2]++;
+            if (m.winner === 1) {
+                poin[m.p1] += 2;
+            } else if (m.winner === 2) {
+                poin[m.p2] += 2;
+            } else {
+                poin[m.p1] += 1;
+                poin[m.p2] += 1;
+            }
+        });
+
+        // Buat list pemain dengan skor
+        const pemain = [];
+        for (let i = 0; i < n; i++) {
+            pemain.push({ idx: i, poin: poin[i], main: main[i] });
+        }
+
+        // Urutkan berdasarkan poin (turun) dan main (naik)
+        pemain.sort((a, b) => {
+            if (a.poin !== b.poin) return b.poin - a.poin;
+            return a.main - b.main;
+        });
+
+        // Pairing: p1 vs p2, p3 vs p4, ... (berdasarkan peringkat)
+        // Cari match yang belum selesai per ronde
+        for (let r = 1; r <= totalRonde; r++) {
+            const rondeMatches = matches.filter(m => m.babak === `Ronde ${r}`);
+            if (rondeMatches.length === 0) continue;
+
+            // Ambil pemain yang belum main di ronde ini
+            const sudahMain = new Set();
+            rondeMatches.forEach(m => {
+                if (m.p1 >= 0) sudahMain.add(m.p1);
+                if (m.p2 >= 0) sudahMain.add(m.p2);
+            });
+
+            const tersedia = pemain.filter(p => !sudahMain.has(p.idx));
+
+            // Pairing berdasarkan peringkat
+            const count = Math.floor(tersedia.length / 2);
+            for (let i = 0; i < count && i < rondeMatches.length; i++) {
+                const m = rondeMatches[i];
+                // Cari match yang belum terisi atau masih placeholder
+                if (m.p1 < 0 || m.p2 < 0 || !m.finished) {
+                    m.p1 = tersedia[i * 2].idx;
+                    m.p2 = tersedia[i * 2 + 1].idx;
+                    // Reset hasil jika masih placeholder
+                    if (!m.finished) {
+                        m.winner = 0;
+                    }
+                }
+            }
+        }
+    }
+
+    function renderNama() {
+        if (players.length === 0) {
+            namaArea.innerHTML = '';
+            return;
+        }
+        let html = `<span style="font-weight:600;color:#1e293b;">✏️ Edit nama:</span>`;
+        players.forEach((nama, i) => {
+            html += `
+                <label>${i+1}.</label>
+                <input type="text" value="${nama}" data-idx="${i}" class="inputNama" />
+            `;
+        });
+        namaArea.innerHTML = html;
+
+        document.querySelectorAll('.inputNama').forEach(inp => {
+            inp.addEventListener('change', function() {
+                const idx = parseInt(this.dataset.idx);
+                players[idx] = this.value.trim() || `Pemain ${idx+1}`;
+                renderSemua();
+                simpan();
+            });
+        });
+    }
+
+    function renderMatches() {
+        if (matches.length === 0) {
+            matchArea.innerHTML = `<p style="text-align:center;color:#94a3b8;">Belum ada pertandingan.</p>`;
+            return;
+        }
+
+        let html = `<div style="margin-bottom:8px;font-weight:600;color:#1e293b;">📋 Pertandingan (${matches.length})</div>`;
+        matches.forEach((m, idx) => {
+            const nama1 = (m.p1 >= 0 && m.p1 < players.length) ? players[m.p1] : '???';
+            const nama2 = (m.p2 >= 0 && m.p2 < players.length) ? players[m.p2] : '???';
+            const selesai = m.finished;
+            let statusText = selesai ? '✅ Selesai' : '⏳ Belum';
+            let winnerText = '';
+            if (selesai && m.p1 >= 0 && m.p2 >= 0) {
+                if (m.winner === 1) winnerText = `🏆 ${nama1} menang`;
+                else if (m.winner === 2) winnerText = `🏆 ${nama2} menang`;
+                else winnerText = '🤝 Seri';
+            }
+
+            const cls = selesai ? 'match selesai' : 'match';
+            const babakLabel = m.babak ? `<span class="babak">${m.babak}</span>` : '';
+
+            const valid = m.p1 >= 0 && m.p2 >= 0;
+
+            // Cek apakah pertandingan ini bisa dimainkan (tidak menunggu ronde sebelumnya)
+            // Untuk Swiss, semua pertandingan dalam satu ronde harus selesai sebelum ronde berikutnya
+            let bisaMain = valid;
+            if (sistem === 'swiss' && m.babak) {
+                const ronde = parseInt(m.babak.split(' ')[1]);
+                if (ronde > 1) {
+                    // Cek apakah semua pertandingan ronde sebelumnya sudah selesai
+                    const prevRonde = matches.filter(mt => mt.babak === `Ronde ${ronde - 1}`);
+                    const allDone = prevRonde.every(mt => mt.finished);
+                    if (!allDone) bisaMain = false;
+                }
+            }
+
+            html += `
+                <div class="${cls}">
+                    ${babakLabel}
+                    <span class="nama">${valid ? nama1 : '—'}</span>
+                    <span class="vs">vs</span>
+                    <span class="nama">${valid ? nama2 : '—'}</span>
+                    ${valid && !selesai && bisaMain ? `
+                        <button class="btn-p1" onclick="pilihPemenang(${idx}, 1)">${nama1} Menang</button>
+                        ${sistem !== 'gugur' ? `<button class="btn-seri" onclick="pilihPemenang(${idx}, 0)">🤝 Seri</button>` : ''}
+                        <button class="btn-p2" onclick="pilihPemenang(${idx}, 2)">${nama2} Menang</button>
+                    ` : valid && selesai ? `
+                        <span style="font-weight:600;color:#1e293b;">→ ${winnerText}</span>
+                        <button class="btn-undo" onclick="undoMatch(${idx})">↩️ Batal</button>
+                    ` : valid && !bisaMain ? `
+                        <span style="color:#f59e0b;">⏳ Tunggu ronde sebelumnya selesai</span>
+                    ` : `
+                        <span style="color:#94a3b8;">⏳ Menunggu hasil ronde sebelumnya</span>
+                    `}
+                    <span class="status">${valid ? statusText : '⏳ Menunggu'}</span>
+                </div>
+            `;
+        });
+        matchArea.innerHTML = html;
+    }
+
+    function renderRanking() {
+        if (sistem === 'gugur') {
+            let html = `<h2>🏆 Hasil Akhir</h2>`;
+            const finalMatch = matches.find(m => m.babak === 'Final');
+            const perebutan3 = matches.find(m => m.babak === 'Perebutan Juara 3');
+
+            let juara1 = '-', juara2 = '-', juara3 = '-', juara4 = '-';
+
+            if (finalMatch && finalMatch.finished && finalMatch.p1 >= 0 && finalMatch.p2 >= 0) {
+                if (finalMatch.winner === 1) {
+                    juara1 = players[finalMatch.p1] || `P${finalMatch.p1+1}`;
+                    juara2 = players[finalMatch.p2] || `P${finalMatch.p2+1}`;
+                } else if (finalMatch.winner === 2) {
+                    juara1 = players[finalMatch.p2] || `P${finalMatch.p2+1}`;
+                    juara2 = players[finalMatch.p1] || `P${finalMatch.p1+1}`;
+                }
+            }
+
+            if (perebutan3 && perebutan3.finished && perebutan3.p1 >= 0 && perebutan3.p2 >= 0) {
+                if (perebutan3.winner === 1) {
+                    juara3 = players[perebutan3.p1] || `P${perebutan3.p1+1}`;
+                    juara4 = players[perebutan3.p2] || `P${perebutan3.p2+1}`;
+                } else if (perebutan3.winner === 2) {
+                    juara3 = players[perebutan3.p2] || `P${perebutan3.p2+1}`;
+                    juara4 = players[perebutan3.p1] || `P${perebutan3.p1+1}`;
+                }
+            }
+
+            html += `
+                <table>
+                    <thead><tr><th>Juara</th><th>Nama</th></tr></thead>
+                    <tbody>
+                        <tr class="juara"><td>🥇 1</td><td>${juara1}</td></tr>
+                        <tr><td>🥈 2</td><td>${juara2}</td></tr>
+                        <tr><td>🥉 3</td><td>${juara3}</td></tr>
+                        <tr><td>4</td><td>${juara4}</td></tr>
+                    </tbody>
+                </table>
+            `;
+            rankArea.innerHTML = html;
+            return;
+        }
+
+        // ===== KOMPETISI & SWISS =====
+        if (players.length === 0 || matches.every(m => !m.finished)) {
+            rankArea.innerHTML = `<h2>🏆 Klasemen</h2><p style="color:#94a3b8;">Belum ada hasil.</p>`;
+            return;
+        }
+
+        const n = players.length;
+        const poin = new Array(n).fill(0);
+        const menang = new Array(n).fill(0);
+        const seri = new Array(n).fill(0);
+        const kalah = new Array(n).fill(0);
+        const main = new Array(n).fill(0);
+
+        matches.forEach(m => {
+            if (!m.finished || m.p1 < 0 || m.p2 < 0) return;
+            main[m.p1]++;
+            main[m.p2]++;
+            if (m.winner === 1) {
+                poin[m.p1] += 2;
+                menang[m.p1]++;
+                kalah[m.p2]++;
+            } else if (m.winner === 2) {
+                poin[m.p2] += 2;
+                menang[m.p2]++;
+                kalah[m.p1]++;
+            } else {
+                poin[m.p1] += 1;
+                poin[m.p2] += 1;
+                seri[m.p1]++;
+                seri[m.p2]++;
+            }
+        });
+
+        const ranking = [];
+        for (let i = 0; i < n; i++) {
+            ranking.push({
+                idx: i,
+                nama: players[i] || `P${i+1}`,
+                poin: poin[i],
+                main: main[i],
+                menang: menang[i],
+                seri: seri[i],
+                kalah: kalah[i]
+            });
+        }
+
+        ranking.sort((a, b) => {
+            if (a.poin !== b.poin) return b.poin - a.poin;
+            if (a.menang !== b.menang) return b.menang - a.menang;
+            return b.seri - a.seri;
+        });
+
+        let html = `<h2>🏆 Klasemen</h2><table>
+            <thead><tr><th>#</th><th>Nama</th><th>Main</th><th>M</th><th>S</th><th>K</th><th>Poin</th></tr></thead><tbody>`;
+        ranking.forEach((r, i) => {
+            const cls = i === 0 ? 'juara' : '';
+            html += `
+                <tr class="${cls}">
+                    <td>${i+1}</td>
+                    <td>${r.nama} ${i === 0 ? '👑' : ''}</td>
+                    <td>${r.main}</td>
+                    <td>${r.menang}</td>
+                    <td>${r.seri}</td>
+                    <td>${r.kalah}</td>
+                    <td><strong>${r.poin}</strong></td>
+                </tr>
+            `;
+        });
+        html += `</tbody></table>`;
+        rankArea.innerHTML = html;
+    }
+
+    function renderInfo() {
+        let msg = '';
+        if (sistem === 'kompetisi') {
+            msg = `📌 Setengah Kompetisi: semua lawan semua. Total ${matches.length} pertandingan.`;
+        } else if (sistem === 'gugur') {
+            msg = `🏆 Sistem Gugur: semifinal → final & perebutan juara 3. Total ${matches.length} pertandingan.`;
+        } else {
+            msg = `♟️ Sistem Swiss: ${swissRonde} ronde. Total ${matches.length} pertandingan. Pairing berdasarkan skor.`;
+        }
+        infoArea.textContent = msg;
+    }
+
+    function renderSemua() {
+        if (sistem === 'gugur') {
+            updateGugurMatches();
+        } else if (sistem === 'swiss') {
+            updateSwissMatches();
+        }
+        renderNama();
+        renderMatches();
+        renderRanking();
+        renderInfo();
+    }
+
+    // ===== UPDATE GUGUR =====
+    function updateGugurMatches() {
+        const semifinalMatches = matches.filter(m => m.babak === 'Semifinal');
+        const finalMatch = matches.find(m => m.babak === 'Final');
+        const perebutan3 = matches.find(m => m.babak === 'Perebutan Juara 3');
+
+        if (!finalMatch || !perebutan3 || semifinalMatches.length < 2) return;
+
+        const winners = [];
+        const losers = [];
+        semifinalMatches.forEach(m => {
+            if (m.finished && m.p1 >= 0 && m.p2 >= 0) {
+                if (m.winner === 1) {
+                    winners.push(m.p1);
+                    losers.push(m.p2);
+                } else if (m.winner === 2) {
+                    winners.push(m.p2);
+                    losers.push(m.p1);
+                } else {
+                    winners.push(m.p1);
+                    losers.push(m.p2);
+                }
+            } else {
+                winners.push(null);
+                losers.push(null);
+            }
+        });
+
+        if (winners[0] !== null && winners[1] !== null) {
+            finalMatch.p1 = winners[0];
+            finalMatch.p2 = winners[1];
+            if (!finalMatch.finished) finalMatch.winner = 0;
+        } else {
+            finalMatch.p1 = -1;
+            finalMatch.p2 = -1;
+            finalMatch.finished = false;
+            finalMatch.winner = 0;
+        }
+
+        if (losers[0] !== null && losers[1] !== null) {
+            perebutan3.p1 = losers[0];
+            perebutan3.p2 = losers[1];
+            if (!perebutan3.finished) perebutan3.winner = 0;
+        } else {
+            perebutan3.p1 = -1;
+            perebutan3.p2 = -1;
+            perebutan3.finished = false;
+            perebutan3.winner = 0;
+        }
+    }
+
+    // ===== AKSI =====
+    window.pilihPemenang = function(idx, pilih) {
+        const m = matches[idx];
+        if (m.p1 < 0 || m.p2 < 0) {
+            alert('Pertandingan belum siap.');
+            return;
+        }
+        m.winner = pilih;
+        m.finished = true;
+
+        if (sistem === 'gugur') {
+            updateGugurMatches();
+        } else if (sistem === 'swiss') {
+            updateSwissMatches();
+        }
+        renderSemua();
+        simpan();
+    };
+
+    window.undoMatch = function(idx) {
+        const m = matches[idx];
+        m.finished = false;
+        m.winner = 0;
+
+        if (sistem === 'gugur') {
+            const finalMatch = matches.find(mt => mt.babak === 'Final');
+            const perebutan3 = matches.find(mt => mt.babak === 'Perebutan Juara 3');
+            if (finalMatch) { finalMatch.finished = false; finalMatch.winner = 0; finalMatch.p1 = -1; finalMatch.p2 = -1; }
+            if (perebutan3) { perebutan3.finished = false; perebutan3.winner = 0; perebutan3.p1 = -1; perebutan3.p2 = -1; }
+            updateGugurMatches();
+        } else if (sistem === 'swiss') {
+            // Reset juga pertandingan ronde berikutnya
+            const ronde = parseInt(m.babak.split(' ')[1]);
+            matches.forEach(mt => {
+                const r = parseInt(mt.babak.split(' ')[1]);
+                if (r > ronde && mt.finished) {
+                    mt.finished = false;
+                    mt.winner = 0;
+                }
+            });
+            updateSwissMatches();
+        }
+        renderSemua();
+        simpan();
+    };
+
+    function buatTurnamen() {
+        const n = parseInt(elJumlah.value);
+        const sistemPilih = elSistem.value;
+
+        if (isNaN(n) || n < 3 || n > 12) {
+            alert('Masukkan jumlah pemain antara 3 s.d. 12.');
+            return;
+        }
+
+        if (sistemPilih === 'gugur' && n % 2 !== 0) {
+            alert('Sistem Gugur membutuhkan jumlah pemain genap (4, 6, 8, ...).');
+            return;
+        }
+
+        if (sistemPilih === 'swiss' && n % 2 !== 0) {
+            alert('Sistem Swiss membutuhkan jumlah pemain genap (4, 6, 8, ...).');
+            return;
+        }
+
+        sistem = sistemPilih;
+
+        players = [];
+        for (let i = 0; i < n; i++) {
+            players.push(`Pemain ${i+1}`);
+        }
+
+        if (sistem === 'kompetisi') {
+            matches = generateMatchesKompetisi(n);
+        } else if (sistem === 'gugur') {
+            matches = generateMatchesGugur(n);
+            updateGugurMatches();
+        } else {
+            matches = generateMatchesSwiss(n);
+            updateSwissMatches();
+        }
+
+        renderSemua();
+        simpan();
+    }
+
+    function resetSkor() {
+        if (matches.length === 0) return;
+        if (!confirm('Reset semua hasil pertandingan?')) return;
+        matches.forEach(m => {
+            m.finished = false;
+            m.winner = 0;
+            if (sistem === 'gugur' && (m.babak === 'Final' || m.babak === 'Perebutan Juara 3')) {
+                m.p1 = -1;
+                m.p2 = -1;
+            }
+            if (sistem === 'swiss' && m.babak !== 'Ronde 1') {
+                m.p1 = -1;
+                m.p2 = -1;
+            }
+        });
+        if (sistem === 'gugur') {
+            updateGugurMatches();
+        } else if (sistem === 'swiss') {
+            updateSwissMatches();
+        }
+        renderSemua();
+        simpan();
+    }
+
+    function hapusSemua() {
+        if (!confirm('Hapus semua data (nama & jadwal)?')) return;
+        players = [];
+        matches = [];
+        renderSemua();
+        simpan();
+        elJumlah.value = '4';
+        elSistem.value = 'kompetisi';
+    }
+
+    // ===== LOCAL STORAGE =====
+    function simpan() {
+        const data = { players, matches, sistem, swissRonde };
+        localStorage.setItem('caturTigaSistem', JSON.stringify(data));
+    }
+
+    function muat() {
+        const raw = localStorage.getItem('caturTigaSistem');
+        if (!raw) return false;
+        try {
+            const data = JSON.parse(raw);
+            players = data.players || [];
+            matches = data.matches || [];
+            sistem = data.sistem || 'kompetisi';
+            swissRonde = data.swissRonde || 0;
+            if (players.length > 0 && matches.length > 0) {
+                elJumlah.value = players.length;
+                elSistem.value = sistem;
+                if (sistem === 'gugur') updateGugurMatches();
+                else if (sistem === 'swiss') updateSwissMatches();
+                renderSemua();
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+
+    // ===== INIT =====
+    if (!muat()) {
+        players = ['Pemain 1', 'Pemain 2', 'Pemain 3', 'Pemain 4'];
+        sistem = 'kompetisi';
+        matches = generateMatchesKompetisi(4);
+        renderSemua();
+        simpan();
+    }
+
+    // ===== EVENT =====
+    btnGen.addEventListener('click', buatTurnamen);
+    btnReset.addEventListener('click', resetSkor);
+    btnHapus.addEventListener('click', hapusSemua);
+
+    elJumlah.addEventListener('keypress', e => {
+        if (e.key === 'Enter') buatTurnamen();
+    });
+</script>
+</body>
+</html>
